@@ -1,15 +1,15 @@
-# Welcome to AxiSEM3D
+# Welcome to AxiSEM3D wiki
 
-AxiSEM3D is a spectral element code to simulate elastic wave propagation in 3D media and geometry...
-
-
+This wiki is under construction.
 
 ## Manual
 
-> 1. [A brief theory](#Theory)
-> 2. [Installation](#Installation)
-> 3. [Meshing](#Meshing)
-> 4. [Solver input](#Solver)
-> 4.1 [Model](#Model)
-> 4.2 [Nr(s,z)](#Nu)
+1. A brief theory
+2. [Installation](#Installation)
+3. Mesher
+4. Solver
+5. ...
+
+
+
 
