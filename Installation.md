@@ -31,16 +31,16 @@ python -m salvus_mesh_lite.interface AxiSEM -h
 This will display all the arguments you can pass to the mesher. 
 
 
-## Solver
+## The solver
 
-### 1. Installing dependencies
+### 1. Dependencies
 
-The AxiSEM3D solver is developed on top of the following modern numerical libraries:
+AxiSEM3D is built on top of the following numerical libraries:
 
 Name|Role|Minimum version|Note
 --- | --- | ---|---
 [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) | linear algebra | 3.3.9 | The latest stable release 3.3.7 (up to July 2020) is insufficient.
-[Boost](https://www.boost.org/) | C++ helpers | 1.73.0 | We only use some of its header-only modules.
+[Boost](https://www.boost.org/) | C++ helpers | 1.73.0 | AxiSEM3D only uses some of its header-only modules.
 [FFTW](http://www.fftw.org/) | fast Fourier transform | 3.3.4 | Both single- and double-precision builds are required.
 [Metis](http://glaros.dtc.umn.edu/gkhome/metis/metis/overview) | mesh partitioning | 5.1.0 | Both 32- and 64-bit builds are acceptable.
 [NetCDF](https://www.unidata.ucar.edu/software/netcdf/docs/index.html) | efficient multi-dimensional I/O | 4.4.1 | A parallel build is supported but not mandatory.
