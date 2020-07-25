@@ -80,8 +80,8 @@ mkdir -p dependencies
 # download Eigen if not exists
 [ ! -d ./dependencies/eigen-master ] && \
 wget -c https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.bz2 -O - | tar -jx -C ./dependencies
-[ ! -d ./dependencies/boost_1_73_0 ] && \
 # download Boost if not exists
+[ ! -d ./dependencies/boost_1_73_0 ] && \
 wget -c https://dl.bintray.com/boostorg/release/1.73.0/source/boost_1_73_0.tar.bz2 -O - | tar -jx -C ./dependencies
 ```
 
@@ -219,8 +219,8 @@ mkdir -p dependencies
 # download Eigen if not exists
 [ ! -d ./dependencies/eigen-master ] && \
 wget -c https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.bz2 -O - | tar -jx -C ./dependencies
-[ ! -d ./dependencies/boost_1_73_0 ] && \
 # download Boost if not exists
+[ ! -d ./dependencies/boost_1_73_0 ] && \
 wget -c https://dl.bintray.com/boostorg/release/1.73.0/source/boost_1_73_0.tar.bz2 -O - | tar -jx -C ./dependencies
 
 # download AxiSEM3D if not exists
