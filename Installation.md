@@ -46,7 +46,7 @@ This will display all the arguments you can pass to the mesher.
 
 # The solver
 
-The AxiSEM3D solver is built on top of several popular numerical libraries. In [Section 1](#1-installing-dependencies) and [Section 2](#2-building-axisem3d), we will guide you to install these libraries and build AxiSEM3D using `cmake`. In [Section 3](#3-complete-examples), three complete examples will be provided. If you are familiar with `cmake` and `module` (the package-management system on most HPC clusters), you can directly move to [Section 3](#3-complete-examples) and adapt the scripts referring to [Table 1](#table-1--axisem3d-dependencies) and [Table 2](#table-2---cmake--arguments-for-axisem3d).
+The AxiSEM3D solver is built on top of several popular numerical libraries. In [Section 1](#1-installing-dependencies) and [Section 2](#2-building-axisem3d), we will guide you to install these libraries and build AxiSEM3D using `cmake`. In [Section 3](#3-complete-examples), three complete examples will be provided. If you are familiar with `cmake` and `module` (the package-management system on most HPC clusters), you can directly move to [Section 3](#3-complete-examples) and adapt the scripts referring to [Table 1](#table-1-axisem3d-dependencies) and [Table 2](#table-2---cmake--arguments-for-axisem3d).
 
 
 ## 1. Installing dependencies
