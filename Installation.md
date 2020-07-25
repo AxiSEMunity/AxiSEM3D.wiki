@@ -385,8 +385,9 @@ Most of the tools listed here can be easily installed with `conda`. They can be 
 
 Name|Role|Installation
 --- | --- | ---
-[Obspy](https://docs.obspy.org/) | data processing | conda install -c conda-forge obspy
-[netcdf4-python](https://unidata.github.io/netcdf4-python/netCDF4/index.html) | NetCDF for python | conda install -c anaconda netcdf4
+[Obspy](https://docs.obspy.org/) | waveform processing | conda install -c conda-forge obspy
+[netcdf4-python](https://unidata.github.io/netcdf4-python/netCDF4/index.html) | python interface to NetCDF | conda install -c anaconda netcdf4
+[xarray](http://xarray.pydata.org/en/stable/) | advanced python interface to NetCDF | conda install -c anaconda xarray
 [Basemap](https://matplotlib.org/basemap/) | drawing maps | conda install -c anaconda basemap
 [pyvtk](http://cens.ioc.ee/projects/pyvtk/) | wavefield animation | conda install -c conda-forge pyvtk
 [ffmpeg](https://ffmpeg.org/) | wavefield animation | conda install -c conda-forge ffmpeg
