@@ -1,5 +1,5 @@
 
-[<< Home](https://github.com/kuangdai/AxiSEM-3D)
+[<< Home](https://github.com/kuangdai/AxiSEM-3D/wiki)
 
 
 # Installation
@@ -353,4 +353,4 @@ Name|Role|Installation
 [Paraview](https://www.paraview.org/) | model visualization and wavefield animation | [https://www.paraview.org/download/](https://www.paraview.org/download/)
 
 
-[<< Back to repository](https://github.com/kuangdai/AxiSEM-3D)
+[<< Home](https://github.com/kuangdai/AxiSEM-3D/wiki)
