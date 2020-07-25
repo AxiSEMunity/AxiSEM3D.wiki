@@ -1,7 +1,3 @@
-
-
-
-
 [<< Home](https://github.com/kuangdai/AxiSEM-3D/wiki)
 
 
@@ -325,7 +321,8 @@ make -j8
 ```
 
 
-### 3.4. Cambridge Service for Data Driven Discovery [CSD3](https://www.csd3.cam.ac.uk/) (using Intel C++):
+
+### 3.4. Cambridge Service for Data Driven Discovery [CSD3](https://docs.hpc.cam.ac.uk/hpc/) (using Intel C++):
 * Environment setup
 
 ```bash
