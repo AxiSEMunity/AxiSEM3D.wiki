@@ -1,6 +1,6 @@
 # Welcome to the AxiSEM3D wiki
 
-**NOTE:** This wiki is under construction.
+**NOTE**: This wiki is under construction.
 
 ### Table of contents
 1. Background
