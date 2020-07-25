@@ -1,1 +1,1 @@
-NOTE: This wiki is under construction.
+**NOTE**: This wiki is under construction.
