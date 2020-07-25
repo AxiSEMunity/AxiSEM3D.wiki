@@ -1,5 +1,8 @@
 
+
+
 [<< Home](https://github.com/kuangdai/AxiSEM-3D/wiki)
+
 
 **Table of Contents**
 - [Overview](#overview)
@@ -22,7 +25,7 @@ The installation of AxiSEM3D includes three parts:
 **System requirements**:
 * unix-like operation system (Linux, MacOS)
 * a C++ compiler supporting C++17 standard (GCC 7; Intel C++ 19; check [C++ compiler support](https://en.cppreference.com/w/cpp/compiler_support))
-* common development tools: python, pip, conda ([Anaconda](https://docs.anaconda.com/anaconda/install/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html)), cmake (3.12 or above), wget
+* common development tools: python, pip, conda ([Anaconda](https://docs.anaconda.com/anaconda/install/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html)), cmake (3.12 or above), wget, git
 * MPI (a serial build can be made but not that useful) 
 
 
@@ -43,9 +46,14 @@ This will display all the arguments you can pass to the mesher.
 
 # The solver
 
+The AxiSEM3D solver is built on top of several popular numerical libraries. In [Section 1](#1-installing-dependencies) and [Section 2](#2-building-axisem3d), we will guide you to install these libraries and build AxiSEM3D using `cmake`. In [Section 3](#3-complete-examples), three complete examples will be provided. If you are familiar with `cmake` and `module` (package-management system on most HPC clusters), you can directly move to [Section 3](#3-complete-examples) and adapt the scripts referring to [Table 1](#table-1--axisem3d-dependencies) and [Table 2](#table-2---cmake--arguments-for-axisem3d).
+
+
 ## 1. Installing dependencies
 
-AxiSEM3D is built on top of the following numerical libraries:
+AxiSEM3D uses the following numerical libraries:
+
+##### Table 1: AxiSEM3D dependencies
 
 Name|Role|Minimum version|Note
 --- | --- | ---|---
@@ -56,20 +64,21 @@ Name|Role|Minimum version|Note
 [NetCDF](https://www.unidata.ucar.edu/software/netcdf/docs/index.html) | efficient multi-dimensional I/O | 4.4.1 | A parallel build is supported but not mandatory.
 
 
+
 ### 1.1. Eigen and Boost
 
 Eigen and Boost are header-only libraries, so all we need to do is to download the source code. The following lines will download *eigen-master/* and *boost_1_73_0/* under *$HOME/AxiSEM3D_2020/dependencies/*:
 
 ```bash
-# create a top-level working directory
+# create and cd into a top-level working directory
 export AxiSEM3D_WORK_DIR=$HOME/AxiSEM3D_2020
 mkdir -p $AxiSEM3D_WORK_DIR && cd $_
 
-# create a dependency directory
+# download Eigen and Boost if not exists
 mkdir -p dependencies
-# download Eigen 3.3.9
+[ ! -d ./dependencies/eigen-master ] && \
 wget -c https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.bz2 -O - | tar -jx -C ./dependencies
-# download Boost 1.73
+[ ! -d ./dependencies/boost_1_73_0 ] && \
 wget -c https://dl.bintray.com/boostorg/release/1.73.0/source/boost_1_73_0.tar.bz2 -O - | tar -jx -C ./dependencies
 ```
 
@@ -115,8 +124,12 @@ If a required package is missing (hard to believe), you may
 
 ### 2.1. Download the code
 ```bash
-# download under the top-level working directory
+# still in the top-level working directory
+# download AxiSEM3D if not exists
+[ ! -d ./AxiSEM3D ] && \
 git clone https://github.com/kuangdai/AxiSEM-3D.git AxiSEM3D
+# synchronize to github
+git -C AxiSEM3D pull
 ```
 
 ### 2.2. Configure by `cmake`
@@ -139,7 +152,9 @@ rm -rf ./* && cmake -Dcxx=mpicxx \
 ../AxiSEM3D/SOLVER/
 ```
 
-The following arguments can be passed to `cmake` by the `-D` definitions:
+The following arguments can be passed to `cmake` using `-D` (defining a variable in `cmake`):
+
+##### Table 2: `cmake` arguments for AxiSEM3D
 Argument|Role|Default|Note
 --- | --- | ---|---
 cxx| C++ compiler | g++ | Must support C++17.
@@ -201,7 +216,7 @@ wget -c https://dl.bintray.com/boostorg/release/1.73.0/source/boost_1_73_0.tar.b
 # download AxiSEM3D if not exists
 [ ! -d ./AxiSEM3D ] && \
 git clone https://github.com/kuangdai/AxiSEM-3D.git AxiSEM3D
-# synchronize
+# synchronize to github
 git -C AxiSEM3D pull
 ``` 
 
