@@ -1,28 +1,30 @@
-[<< Back to repository](https://github.com/kuangdai/AxiSEM-3D)
+[<< Home](https://github.com/kuangdai/AxiSEM-3D)
 
 
 # Installation
 
-The installation of AxiSEM3D includes three parts: the mesher, the solver and several tools (mostly python libraries) for pre- and post-processing.
-
-System requirements:
-* unix-like operation system (untested on Windows)
-* a C++ compiler supporting C++17 (GCC ≥ 7, Intel C++ ≥ 19; check [C++ compiler support](https://en.cppreference.com/w/cpp/compiler_support))
-* common development tools: python, pip, conda ([Anaconda](https://docs.anaconda.com/anaconda/install/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html)), cmake (≥ 3.12.0), wget, ...
-* MPI (a serial build can be made but is not very useful) 
+The installation of AxiSEM3D includes three parts: 
+* the mesher
+* the solver
+* a few tools for pre- and post-processing
 
 
+**System requirements**:
+* unix-like operation system (Linux, MacOS)
+* a C++ compiler supporting C++17 standard (GCC 7; Intel C++ 19; check [C++ compiler support](https://en.cppreference.com/w/cpp/compiler_support))
+* common development tools: python, pip, conda ([Anaconda](https://docs.anaconda.com/anaconda/install/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html)), cmake (3.12 or above), wget
+* MPI (a serial build can be made but not that useful) 
 
-## Mesher
-[SalvusMeshLite](https://gitlab.com/Salvus/SalvusMeshLite) is the mesher for AxiSEM3D. 
 
-Installation: 
+
+## The mesher
+[SalvusMeshLite](https://gitlab.com/Salvus/SalvusMeshLite) is the mesher for AxiSEM3D. Installation is trivial with `pip`:
 ```bash
 pip install https://gitlab.com/Salvus/SalvusMeshLite/-/archive/master/SalvusMeshLite-master.zip
 ```
-The mesher runs on a single processor, so there is no need to install it on an HPC cluster. It can efficiently generate large-scale meshes on a laptop.
+The mesher can efficiently generate large-scale meshes on a laptop. No need to install it on an HPC cluster.
 
-Verify the installation:
+Verify the installation by
 ```bash
 python -m salvus_mesh_lite.interface AxiSEM -h
 ```
