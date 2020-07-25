@@ -1,3 +1,4 @@
+
 [<< Home](https://github.com/kuangdai/AxiSEM-3D)
 
 
@@ -48,7 +49,8 @@ Name|Role|Minimum version|Note
 
 #### 1.1. Eigen and Boost
 
-Eigen and Boost are header-only libraries. All we need to do is to download the source code:
+Eigen and Boost are header-only libraries, so all we need to do is to download the source code. The following lines will download *eigen-master/* and *boost_1_73_0/* under *$HOME/AxiSEM3D_2020/dependencies/*:
+
 ```bash
 # create a top-level working directory
 export AxiSEM3D_WORK_DIR=$HOME/AxiSEM3D_2020
@@ -61,28 +63,24 @@ wget -c https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.bz2 
 # download Boost 1.73
 wget -c https://dl.bintray.com/boostorg/release/1.73.0/source/boost_1_73_0.tar.bz2 -O - | tar -jx -C ./dependencies
 ```
-The above lines will download *eigen-master/* and *boost_1_73_0/* under *AxiSEM3D_2020/dependencies/*.
 
 **NOTE**: AxiSEM3D requires Eigen 3.3.9 or above, but the latest stable release is 3.3.7 (up to July 22, 2020). Therefore, the above steps are essential even you have installed Eigen before.
 
 
 #### 1.2. FFTW, Metis and NetCDF
-On a local laptop or workstation, these packages can be easily installed using `conda`:
+On a local laptop or workstation, FFTW, Metis and NetCDF can be easily installed using `conda`:
 
 ```bash
-# install FFTW
 conda install -c conda-forge fftw
-# install Metis
 conda install -c anaconda metis
-# install NetCDF
 conda install -c anaconda netcdf4
 ```
 
-On an HPC cluster, it is most likely that these packages have been installed with an optimized configuration owing to their popularity. The software packages are usually managed by `module`. To browse available packages and versions:
+On an HPC cluster, it is very likely that these popular packages have been installed. Packages are usually managed by `module`. To browse available packages and versions:
 ```bash
-# show all available packages
+# show available packages
 module avail
-# show all available versions of FFTW
+# show available versions of FFTW
 module avail fftw
 ```
 
@@ -94,7 +92,7 @@ module load fftw
 module load fftw/3.3.8
 ```
 
-If a package is missing, you may 
+If a required package is missing (hard to believe), you may 
 1. turn to admin for help;
 2. install it by `conda` (many clusters allow users to install their own [Anaconda](https://docs.anaconda.com/anaconda/install/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html));
 3. install it from scratch (see instructions for [FFTW](http://www.fftw.org/fftw3_doc/Installation-on-Unix.html), [Metis](http://glaros.dtc.umn.edu/gkhome/metis/metis/download) and [NetCDF](https://www.unidata.ucar.edu/software/netcdf/docs/getting_and_building_netcdf.html)).
