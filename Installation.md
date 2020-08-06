@@ -168,7 +168,7 @@ eigen, boost, fftw, metis, netcdf| paths of the dependencies | empty | Such a pa
 hdf5 | path of HDF5 | empty | If NetCDF has been built as a static library, linking will fail with missing `_H5_` symbols. In that case, `-Dhdf5` must be presented, pointing to the HDF5 library used to build NetCDF.
 par_netcdf | invoke parallel NetCDF | false | Parallel NetCDF is supported but not mandatory because of its tricky installation.
 npol|polynomial order of spectral elements |4| It must be an integer from 1 to 8.
-double | to compile the solver in double precision |false|Using double precision increases memory usage but barely affects solver performance.
+double | to compile the solver in double precision |true|Using double precision increases memory usage but barely affects solver performance; rather, it can promote performance by enhancing numerical stability
 
 These arguments can be hardcoded in *AxiSEM3D/SOLVER/CMakeLists.txt* (unrecommended). Upon a successful `cmake`, a summary will be displayed. Check this summary closely and make sure that the compiler, the flags and the dependencies have been correctly set.
 
