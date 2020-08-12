@@ -167,8 +167,8 @@ links | additional link options | empty | For example, `-lcurl` will be required
 eigen, boost, fftw, metis, netcdf| paths of the dependencies | empty | Such a path should contain both *lib/* and *include/*. To locate the path of a package managed by `module`, use `module show` (e.g., `module show fftw`).
 hdf5 | path of HDF5 | empty | If NetCDF has been built as a static library, linking will fail with missing `_H5_` symbols. In that case, `-Dhdf5` must be presented, pointing to the HDF5 library used to build NetCDF.
 par_netcdf | invoke parallel NetCDF | false | Parallel NetCDF is supported but not mandatory because of its tricky installation.
-npol|polynomial order of spectral elements |4| It must be an integer from 1 to 8.
-double | to compile the solver in double precision | false |Using double precision doubles runtime memory and output size but affects performance only slightly on a modern 64-bit architecture; sometimes it can promote performance by enhancing numerical stability (by increasing time step). Use -Ddouble=true if you are not concerned by memory or storage.
+npol|polynomial order of spectral elements |4| It must be an integer from 1 to 8. 
+double | to compile the solver in double precision | false |Using double precision doubles runtime memory and output size but affects performance only slightly on a modern 64-bit architecture; sometimes it can promote performance by enhancing numerical stability. Use -Ddouble=true if you are not concerned by memory or storage.
 
 These arguments can be hardcoded in *AxiSEM3D/SOLVER/CMakeLists.txt* (unrecommended). Upon a successful `cmake`, a summary will be displayed. Check this summary closely and make sure that the compiler, the flags and the dependencies have been correctly set.
 
