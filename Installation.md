@@ -289,7 +289,7 @@ module load cray-netcdf/4.6.1.3
 module load cray-hdf5/1.10.2.0
 ```
 
-**NOTE**: Up to August 2020, the newest FFTW version on ARCHER is 3.3.4.11, which has a SIMD alignment issue (causing segfault) when double precision is used. Install FFTW 3.3.8 (e.g., with `conda install fftw`) if you want to build AxiSEM3D in double precision. In this example, we use the built-in FFTW and single precision.
+**NOTE**: Up to August 2020, the newest FFTW on ARCHER is 3.3.4.11. This version has a SIMD alignment issue (causing segfault) when double precision is used. Install FFTW 3.3.8 (e.g., with `conda install fftw`) if you want to build AxiSEM3D in double precision. In this example, we use the built-in FFTW and single precision.
 
 
 
