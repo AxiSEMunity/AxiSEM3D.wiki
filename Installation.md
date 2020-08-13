@@ -270,6 +270,8 @@ make -j8
 
 * Environment setup
 
+**NOTE**: Up to August 2020, the newest FFTW version on ARCHER is 3.3.4.11, which has a SIMD alignment issue (causing segfault) when double precision is used. Install FFTW 3.3.8 (e.g., with `conda install fftw`) if you want to build AxiSEM3D in double precision.
+
 ```bash
 #!/bin/bash
 # setenv_AxiSEM3D_ARCHER.sh
