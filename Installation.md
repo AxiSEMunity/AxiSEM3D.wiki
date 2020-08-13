@@ -270,8 +270,6 @@ make -j8
 
 * Environment setup
 
-**NOTE**: Up to August 2020, the newest FFTW version on ARCHER is 3.3.4.11, which has a SIMD alignment issue (causing segfault) when double precision is used. Install FFTW 3.3.8 (e.g., with `conda install fftw`) if you want to build AxiSEM3D in double precision.
-
 ```bash
 #!/bin/bash
 # setenv_AxiSEM3D_ARCHER.sh
@@ -290,7 +288,9 @@ module load cray-netcdf/4.6.1.3
 # users only need to load the right version
 module load cray-hdf5/1.10.2.0
 ```
-**NOTE**: This script must also be called by the job-submission script (the one sent by `qsub`).
+
+**NOTE**: Up to August 2020, the newest FFTW version on ARCHER is 3.3.4.11, which has a SIMD alignment issue (causing segfault) when double precision is used. Install FFTW 3.3.8 (e.g., with `conda install fftw`) if you want to build AxiSEM3D in double precision. In this example, we use the built-in FFTW and single precision.
+
 
 
 * Build AxiSEM3D
