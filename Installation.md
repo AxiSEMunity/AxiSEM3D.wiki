@@ -81,7 +81,9 @@ wget -c https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.bz2 
 wget -c https://dl.bintray.com/boostorg/release/1.73.0/source/boost_1_73_0.tar.bz2 -O - | tar -jx -C ./dependencies
 ```
 
-**NOTE**: AxiSEM3D requires Eigen 3.3.9 or above, but the latest stable release is 3.3.7 (up to July 22, 2020). Therefore, the above steps are essential even you have installed Eigen before.
+**NOTE**: 
+* AxiSEM3D requires Eigen 3.3.9 or above, but the latest stable release is 3.3.8 (up to Dec 1, 2020). Therefore, the above steps are essential even you have installed Eigen before. 
+* **Due to the constant development of Eigen 3.3.9, its master branch on GitLab may cause installation issues off and on. If you encounter an error during compiling, please replace the repo address (https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.bz2) with my own stable version (https://github.com/kuangdai/AxiSEM-3D/files/5476700/eigen-master.zip).**
 
 
 ### 1.2. FFTW, Metis and NetCDF
@@ -226,7 +228,7 @@ git clone https://github.com/kuangdai/AxiSEM-3D.git AxiSEM3D
 git -C AxiSEM3D pull
 ``` 
 
- 
+**NOTE**: **Due to the constant development of Eigen 3.3.9, its master branch on GitLab may cause installation issues off and on. If you encounter an error during compiling, please replace the repo address (https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.bz2) with my own stable version (https://github.com/kuangdai/AxiSEM-3D/files/5476700/eigen-master.zip).**
 
 ### 3.2. A laptop or workstation with `conda` (using GCC):
 * Install FFTW, Metis and NetCDF
