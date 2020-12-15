@@ -11,3 +11,4 @@
 6. [Source](https://github.com/kuangdai/AxiSEM-3D/wiki/source)
 7. [Output](https://github.com/kuangdai/AxiSEM-3D/wiki/output)
 8. [Advanced](https://github.com/kuangdai/AxiSEM-3D/wiki/advanced)
+9. [Hybrid modelling](https://github.com/kuangdai/AxiSEM-3D/wiki/hybrid-modelling)
