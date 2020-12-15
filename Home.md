@@ -12,3 +12,4 @@
 7. [Seismogram and Wavefield Output](https://github.com/kuangdai/AxiSEM-3D/wiki/output)
 8. [Advanced Settings](https://github.com/kuangdai/AxiSEM-3D/wiki/advanced)
 9. [Hybrid Modelling](https://github.com/kuangdai/AxiSEM-3D/wiki/hybrid-modelling)
+10. [FAQ](https://github.com/kuangdai/AxiSEM-3D/wiki/faq)
