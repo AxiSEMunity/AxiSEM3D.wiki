@@ -1,3 +1,5 @@
+<img src="https://github.com/kuangdai/AxiSEM-3D/wiki/images/logo.png" width=600>
+
 # Welcome to the AxiSEM3D wiki
 
 **NOTE**: This wiki is under construction.
