@@ -17,7 +17,8 @@ You can see that in this example, `list_of_stations_group` contains two entries 
 ### `locations`
 
 - `station_file`
- For this we need to specify a `station_file`, which is a text file where each row is a station, and the columns are "name", "network", "x1", "x2", "useless", "x3". "useless" is only present for reasons of compatibility with specfem, and the values in that column are discarded. "x1", "x2", and "x3" can take on different values, viz. "latitude", "distance", or "x" for x1, "longitude" or "azimuth" for x2, and "radius" or "depth" for x3. The meaning of each of these options is detailed in the next two points.
+
+For this we need to specify a `station_file`, which is a text file where each row is a station, and the columns are "name", "network", "x1", "x2", "useless", "x3". "useless" is only present for reasons of compatibility with specfem, and the values in that column are discarded. "x1", "x2", and "x3" can take on different values, viz. "latitude", "distance", or "x" for x1, "longitude" or "azimuth" for x2, and "radius" or "depth" for x3. The meaning of each of these options is detailed in the next two points.
 - `horizontal_x1_x2`:
 Choose from "LATITUDE_LONGITUDE", "DISTANCE_AZIMUTH", or "XY_CARTESIAN". "LATITUDE_LONGITUDE" are the standard way of specifying stations in a geocentric system, with units of radians. "DISTANCE_AZIMUTH" is a way to specify stations in a source-centered coordinate system, where "distance" is in meters for cartesian meshes and radians for spherical meshes, and azimuth is in radians. "XY_CARTESIAN" is specifically for cartesian meshes, and is in meters.
 
@@ -33,10 +34,9 @@ If the vertical coordinate of stations is set to "DEPTH", choosing "true" for `d
 - `undulated_geometry`:
 If set to "true", the vertical coordinate of stations (either "DEPTH" or "RADIUS") will be determined with respect to the undulated geometry, otherwise with respect to the reference geometry. 
 
-We have now set all the parameters that determine the location of the stations, and we can proceed to set the parameters that will specify which seismic quantities we want to output.
-
-
 ### `wavefields`
+
+We have now set all the parameters that determine the location of the stations, and we can proceed to set the parameters that will specify which seismic quantities we want to output.
 
 - `coordinate_frame`: Choose from "spz", "RTZ", "ENZ", "xyz". "spz" or (s, phi, z) is the natural reference frame of AxiSEM3D, "RTZ" is (radial, transpose, vertical), "ENZ" is (east, north, vertical), and "xyz" is (x,y,z) in a source-centered frame.
 
@@ -58,9 +58,10 @@ We have now set all the parameters that determine the location of the stations, 
   - Note that the "1", "2", "3" in the quantities above are determined by the coordinate frame.
   - using U means [U1, U2, U3], and similarly for G, E, S and R; duplicated channels are automatically removed.
 
+### `temporal`
+
 After having determined where and what we want to output, we need to specify how much of it we want.
 
-### `temporal`
 - `sampling_period`: Choose from "DT", "DTx2", "DTx3", etc. "DT" stands for the time step in the simulation, hence choosing "DT" will perform no temporal downsampling, "DTx2" will output every other time step, etc. 
 
 - `time_window`: Choose "FULL" to record the whole simulation, or specify a time window [t0,t1].
@@ -96,7 +97,31 @@ You need to specify a horizontal and a vertical range which contains the element
 
 These are options relating to inplane properties of the elements, e.g. edges and GLL points.
 
--`edge_dimension`: Choose from "HORIZONTAL", "VERTICAL", or "BOTH". 
+-`edge_dimension`: Choose from "HORIZONTAL", "VERTICAL", or "BOTH". This specifies whether to record only on one outer edge of the element, or on both (i.e. the whole element).
+
+-`edge_position`: ??
+
+-`GLL_points_one_edge`: Allows you to only select a subset of GLL points to dump, and thus achieve inplane downsampling. For instance if you chose a simulation with a polynomial order npol = 4 for the spectral elements, you can pass [2] to only dump the central GLL point, [0,4] to only dump the vertices, [0,2,4] for the vertices, the edge centres, and the element centre; or pass "FULL" to dump everything.
+
+### `azimuthal`
+
+So far we have only been specifying inplane properties, i.e. ranges and downsampling. Once this is done, you have the choice to dump all the Fourier coefficients for those elements, which allows you to create any azimuth you want; or you can only dump given azimuthal slices that you're interested in. This is accomplished by passing a list of azimuths, or a list of latitudes and longitudes. Note that if both lists are empty, you are de facto dumping all the Fourier coefficients.
+
+-`phi_list`: A list of azimuths (in radians) for which the slices will be recorded.
+
+-`lat_lon_list`: ???.  A list of latitudes and longitudes for the recorded slices. Azimuths computed from this list will be appended to `phi_list`.
+
+### `wavefields`
+
+These parameters are the same as for the "Stations output" section.
+
+### `temporal`
+
+These parameters are the same as for the "Stations output" section.
+
+### `file_options`
+
+These parameters are the same as for the "Stations output" section, with the exception that the only available file format is NetCDF.
 
  
 
