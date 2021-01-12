@@ -74,8 +74,8 @@ NAME SEIS_shallow_layer
 
 ANELASTIC T
 
-*ANISOTROPIC T
-*UNITS m
+  *ANISOTROPIC T
+  *UNITS m
 
 |COLUMNS |radius |rho| vpv |vsv |qka| qmu |vph |vsh| eta|
 |--- |--- |---| --- |--- |---| --- |--- |---| ---|
