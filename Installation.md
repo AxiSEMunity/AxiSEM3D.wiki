@@ -66,7 +66,7 @@ ANISOTROPIC - states whether your model contains seismic anisotropy in the .bm f
 UNITS - states the units of parameters. [Metres/kilometres]
 COLUMNS - a list of column headers. [At the very least, should include radius or depth, vp, vs, and rho (density)]
 
-Note that your file must be consistent: if you create or use a .bm file with `ANISOTROPIC` and `ANELASTIC` set to `T` (i.e. your model is both attenuating and non-isotropic), you need to include the correct column headers and correct corresponding values. This means that an model with `ANISOTROPIC = T` must have values for vpv and vsv as well as vph and vsh. Similarly, if you set `ANELASTIC' to 'T', make sure to include 'QKa' (Q_Kappa), 'QMu', and 'eta' in your column headers and seismic profiles. 
+Note that your file must be consistent: if you create or use a .bm file with `ANISOTROPIC` and `ANELASTIC` set to `T` (i.e. your model is both attenuating and non-isotropic), you need to include the correct column headers and correct corresponding values. This means that an model with `ANISOTROPIC = T` must have values for vpv and vsv as well as vph and vsh. Similarly, if you set `ANELASTIC' to 'T', make sure to include 'QKa' (Q_Kappa), 'QMu', and 'eta' in your column headers and seismic profiles. If you do not do this, and try and generate a mesh for which the headers and columns are inconsistent, the mesher will throw an error. 
 
 Here's an example of a martian .bm file which is both attenuating and anisotropic: 
 
@@ -74,15 +74,29 @@ NAME SEIS_shallow_layer
 
 ANELASTIC T
 
-ANISOTROPIC T
-
-UNITS m
+*ANISOTROPIC T
+*UNITS m
 
 |COLUMNS |radius |rho| vpv |vsv |qka| qmu |vph |vsh| eta|
 |--- |--- |---| --- |--- |---| --- |--- |---| ---|
-|| 0. | 6776.00 |5635.00 |0.00 |57822.0 | 143.0 |5635.00  | 0.00 |1.00000|
-|| 19303.| 6776.00| 5635.00 |0.00| 57822.0|  143.0 |5635.00  | 0.00| 1.00000|
-||38607.| 6776.00 |5635.00|0.00 |57822.0 | 143.0 |5635.00  | 0.00 |1.00000|
+|| 0. | 6776.00 |5635.00 |0.00 |57822.0 | 143.0 |5935.00  | 0.00 |1.00000|
+|| 19303.| 6776.00| 5635.00 |0.00| 57822.0|  143.0 |5935.00  | 0.00| 1.00000|
+||38607.| 6776.00 |5635.00|0.00 |57822.0 | 143.0 |5935.00  | 0.00 |1.00000|
+
+If you want to include fluid regions, you just do this by setting the v_s values to be zero. You can have fluid layers at the surface if you are running simulations with, for example, an ocean. 
+
+There are other formats that you can save your .bm file in, but we'll stick to this one here because it's the easiest to understanding. Note, on some systems, you may get mesher errors if you do not indent all the rows containing numerical values by two leading tab spaces.  
+
+##5. Generating global meshes
+
+In general, generating the mesh is not time consuming. Higher-resolution (smaller period) meshes do take longer to generate though, so whilst you are learning, let's stick to periods of 50 seconds for efficiency. 
+
+```bash
+python -m salvus_mesh_lite.interface AxiSEM -h
+```
+
+Will give you all the options that your mesh can take. Most of these are not relevant to the casual user, but those that you will want to know about are: 
+
 
 
 
