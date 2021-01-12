@@ -28,11 +28,17 @@ The installation of AxiSEM3D includes three parts:
 
 # The mesher
 
-AxiSEM3D makes use of the stand-alone mesher [SalvusMeshLite](https://gitlab.com/Salvus/SalvusMeshLite). Remember that all AxiSEM3D meshes are two-dimensional (i.e. flat) and use a one-dimensional seismic profile (i.e. there is no lateral variation in seismic parameters across the mesh8) - 3D features are added in separately from the mesh.
+## 1. Introduction
 
-You can  
+AxiSEM3D makes use of the stand-alone mesher [SalvusMeshLite](https://gitlab.com/Salvus/SalvusMeshLite). Remember that all AxiSEM3D meshes are two-dimensional (i.e. flat) and use a one-dimensional seismic profile (i.e. there is no lateral variation in seismic parameters across the mesh) - 3D features are added in separately from the mesh.
 
- is the mesher for AxiSEM3D. Installation is trivial with `pip`:
+You can visualise the meshes you create in python, but it is easier to use [Paraview](www.paraview.org) - which you can download for free. More on this later. 
+
+The mesher is extremely efficient, and you should be able to produce fine meshes, even on a global scale, using a laptop or desktop computer. There is therefore no need to install the mesher on your HPC architecture; rather you can just copy across the finished mesh (which will be saved as an `exodus` (.e) file. 
+
+## 2. Installing Salvus Mesher Lite
+
+The easiest way to install Salvus Mesher Lite is using `pip` via the command line:
 ```bash
 pip install https://gitlab.com/Salvus/SalvusMeshLite/-/archive/master/SalvusMeshLite-master.zip
 ```
