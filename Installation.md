@@ -87,7 +87,7 @@ Note that in a .bm file, discontinuities are designated by a two consecutive lin
 
 There are other formats that you can save your .bm file in, but we'll stick to this one here because it's the easiest to understanding. Note, on some systems, you may get mesher errors if you do not indent all the rows containing numerical values by two leading tab spaces.  
 
-##5. Generating meshes
+## 5. Generating meshes
 
 In general, generating the mesh is not time consuming. Higher-resolution (smaller period) meshes do take longer to generate though, so whilst you are learning, let's stick to periods of 50 seconds for efficiency. 
 
@@ -113,7 +113,6 @@ Will give you all the options that your mesh can take. Most of these are not rel
 For spherical meshes, you might also sometimes want to change: 
 
 * --chunk2D.max_colatitude : if you only want to simulate a chunk of the planet, say 45 degrees, just reduce this from its default of 180. Note that this angle is the angle of the flat mesh that's included: a 45 degree mesh, when used in a simulation, will span 90 degrees of the surface (because the 2D mesh is effectively rotated about the source, which is at the north pole). 
-Things not to change: 
 
 For cartesian meshes, you'll also need to set: 
 
