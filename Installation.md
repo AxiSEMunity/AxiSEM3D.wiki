@@ -58,6 +58,27 @@ Typing the line above should show you two available commands within the mesher w
 
 As mentioned earlier, creating a mesh requires a model file. These are saved in a plain text format which we denote .bm (for background model). At the simplest level, the .bm file just needs to contain the variation of seismic parameters (density, v_p and v_s) with depth, or equivalently, radius. You can edit .bm files using any old text editor, but you might find Visual Studio's functionality useful for this, if you already have it installed. 
 
+The first five lines of the .bm file contain header information: 
+
+NAME - states what the model is called. You can set this however you like 
+ANELASTIC - states whether the model contains attenuation in the .bm file [T/F or True/False]
+ANISOTROPIC - states whether your model contains seismic anisotropy in the .bm file [T/F or True/False]
+UNITS - states the units of parameters. [Metres/kilometres]
+COLUMNS - a list of column headers. [At the very least, should include radius or depth, vp, vs, and rho (density)]
+
+Note that your file must be consistent: if you create or use a .bm file with `ANISOTROPIC` and `ANELASTIC` set to `T` (i.e. your model is both attenuating and non-isotropic), you need to include the correct column headers and correct corresponding values. This means that an model with `ANISOTROPIC = T` must have values for vpv and vsv as well as vph and vsh. Similarly, if you set `ANELASTIC' to 'T', make sure to include 'QKa' (Q_Kappa), 'QMu', and 'eta' in your column headers and seismic profiles. 
+
+Here's an example of a martian .bm file which is both attenuating and anisotropic: 
+
+NAME SEIS_shallow_layer
+ANELASTIC T
+ANISOTROPIC T
+UNITS m
+COLUMNS radius rho vpv vsv qka qmu vph vsh eta
+       | 0. | 6776.00 |5635.00 |0.00 |57822.0 | 143.0 |5635.00  | 0.00 |1.00000|
+   | 19303.| 6776.00| 5635.00 |0.00| 57822.0|  143.0 |5635.00  | 0.00| 1.00000|
+    |38607.| 6776.00 |5635.00|0.00 |57822.0 | 143.0 |5635.00  | 0.00 |1.00000|
+
 | Tables        | Are           | Cool  |
 | ------------- |:-------------:| -----:|
 | col 3 is      | right-aligned | $1600 |
