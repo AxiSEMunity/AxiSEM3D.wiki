@@ -9,6 +9,7 @@
   * [2. Building AxiSEM3D](#2-building-axisem3d)
   * [3. Complete examples](#3-complete-examples)
 - [Tools for pre- and post-processing](#tools-for-pre--and-post-processing)
+- [Input Files: sources]
 
 
 # Overview
@@ -503,6 +504,8 @@ Name|Role|Installation
 [pyvtk](http://cens.ioc.ee/projects/pyvtk/) | wavefield animation | conda install -c conda-forge pyvtk
 [ffmpeg](https://ffmpeg.org/) | wavefield animation | conda install -c conda-forge ffmpeg
 [Paraview](https://www.paraview.org/) | model visualization and wavefield animation | [https://www.paraview.org/download/](https://www.paraview.org/download/)
+
+# Input files: sources 
 
 
 [<< Home](https://github.com/kuangdai/AxiSEM-3D/wiki)
