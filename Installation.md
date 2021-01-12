@@ -26,9 +26,13 @@ The installation of AxiSEM3D includes three parts:
 * MPI (a serial build can be made but not that useful) 
 
 
-
 # The mesher
-[SalvusMeshLite](https://gitlab.com/Salvus/SalvusMeshLite) is the mesher for AxiSEM3D. Installation is trivial with `pip`:
+
+AxiSEM3D makes use of the stand-alone mesher [SalvusMeshLite](https://gitlab.com/Salvus/SalvusMeshLite). Remember that all AxiSEM3D meshes are two-dimensional (i.e. flat) and use a one-dimensional seismic profile (i.e. there is no lateral variation in seismic parameters across the mesh8) - 3D features are added in separately from the mesh.
+
+You can  
+
+ is the mesher for AxiSEM3D. Installation is trivial with `pip`:
 ```bash
 pip install https://gitlab.com/Salvus/SalvusMeshLite/-/archive/master/SalvusMeshLite-master.zip
 ```
