@@ -71,20 +71,20 @@ Note that your file must be consistent: if you create or use a .bm file with `AN
 Here's an example of a martian .bm file which is both attenuating and anisotropic: 
 
 NAME SEIS_shallow_layer
+
 ANELASTIC T
+
 ANISOTROPIC T
+
 UNITS m
+
 |COLUMNS |radius |rho| vpv |vsv |qka| qmu |vph |vsh| eta|
 |--- |--- |---| --- |--- |---| --- |--- |---| ---|
-| 0. | 6776.00 |5635.00 |0.00 |57822.0 | 143.0 |5635.00  | 0.00 |1.00000|
-| 19303.| 6776.00| 5635.00 |0.00| 57822.0|  143.0 |5635.00  | 0.00| 1.00000|
-|38607.| 6776.00 |5635.00|0.00 |57822.0 | 143.0 |5635.00  | 0.00 |1.00000|
+|| 0. | 6776.00 |5635.00 |0.00 |57822.0 | 143.0 |5635.00  | 0.00 |1.00000|
+|| 19303.| 6776.00| 5635.00 |0.00| 57822.0|  143.0 |5635.00  | 0.00| 1.00000|
+||38607.| 6776.00 |5635.00|0.00 |57822.0 | 143.0 |5635.00  | 0.00 |1.00000|
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+
 
 # The solver
 
