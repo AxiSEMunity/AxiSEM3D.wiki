@@ -46,14 +46,27 @@ The mesher can efficiently generate large-scale meshes on a laptop. No need to i
 
 Verify the installation by
 ```bash
-python -m salvus_mesh_lite.interface AxiSEM -h
+python -m salvus_mesh_lite.interface -h
 ```
 This will display all the arguments you can pass to the mesher. 
 
+## 3. The two different types of AxiSEM3D meshes
+
+Typing the line above should show you two available commands within the mesher which are relevant to AxiSEM3D: `AxiSEM` and `AxiSEMCartesian`. These are the two types of meshes that are compatible with AxiSEM3D: a global mesh (i.e. one that uses a curved geometry) and a cartesian one (which can have curvature on the surface, but is not designed for global-scale use). You can read the AxiSEM3D papers for more details on the differences between these meshes, but here we will focus on how to use them. 
+
+## 4. Background Files (.bm)
+
+As mentioned earlier, creating a mesh requires a model file. These are saved in a plain text format which we denote .bm (for background model). At the simplest level, the .bm file just needs to contain the variation of seismic parameters (density, v_p and v_s) with depth, or equivalently, radius. You can edit .bm files using any old text editor, but you might find Visual Studio's functionality useful for this, if you already have it installed. 
+
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
 
 # The solver
 
-The AxiSEM3D solver is built on top of several popular numerical libraries. In [Section 1](#1-installing-dependencies) and [Section 2](#2-building-axisem3d), we will guide you to install these libraries and build AxiSEM3D using `cmake`. In [Section 3](#3-complete-examples), three complete examples will be provided. If you are familiar with `cmake` and `module` (the package-management system on most HPC clusters), you can directly move to [Section 3](#3-complete-examples) and adapt the installation scripts referring to [Table 1](#table-1-axisem3d-dependencies) and [Table 2](#table-2-cmake-arguments-for-axisem3d).
+The AxiSEM3D solver is built on top of several popular numerical libraries. In [Section 1](#1-installing-dependencies) and [Section 2](#2-https://github.com/kuangdai/AxiSEM-3D/wiki/_newbuilding-axisem3d), we will guide you to install these libraries and build AxiSEM3D using `cmake`. In [Section 3](#3-complete-examples), three complete examples will be provided. If you are familiar with `cmake` and `module` (the package-management system on most HPC clusters), you can directly move to [Section 3](#3-complete-examples) and adapt the installation scripts referring to [Table 1](#table-1-axisem3d-dependencies) and [Table 2](#table-2-cmake-arguments-for-axisem3d).
 
 
 ## 1. Installing dependencies
