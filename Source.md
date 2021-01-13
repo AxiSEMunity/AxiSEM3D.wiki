@@ -11,22 +11,30 @@ This sets the length of your simulation, the timestep (if you want to set it man
 
 ## 2. Sources 
 
-Here, you can set the number of sources you want to use. Using no source is only recommended for efficiency/scaling tests, as without a source, nothing happens, and your wiggly lines become flat. The input files are relatively self-explanatory, and most users will be concerned only with the choice of source location and source-time function shape/duration. 
+Here, you can set the number of sources you want to use. Using no source is only recommended for efficiency/scaling tests, as without a source, nothing happens, and your wiggly lines become flat. The input files are relatively self-explanatory, and most users will be concerned only with the choice of source location and source-time function shape/duration. The input parameters are divided into three categories: 
 
-The main difference from the previous releases of AxiSEM3D and AxiSEM is that here, we do not need to perform a coordinate rotation such that the source lies on the axis. This means that now you may have more than one source, and these sources do not need to lie on a straight line through the centre of the planet. 
+* Location
+* Mechanism 
+* Source-time Function
 
-## 3. Source parameters  
+The main difference from the previous releases of AxiSEM3D and AxiSEM is that here, we do not need to perform a coordinate rotation such that the source lies on the axis. This means that now you may have more than one source, and these sources do not need to lie on a straight line through the centre of the planet. This means that `Location` is the category with the biggest differences to previous releases, especially if you have multiple sources. 
+
+## 3. Mechanism and Source-time function
 
 Your source can be either a zeroth, first, or second rank tensor: corresponding to an isotropic pressure source, a point force vector, or a full moment tensor. Bear in mind that the moment tensor follows the `CMTSOLUTION` convention, which uses the non-SI unit of dyne-centimetres. 
 
-You can also choose whether to use a Gaussian source time function, or a user-defined one that you want to read in using `StreamSTF` or `netCDF_STF`. If you want to use a delta function, set the half-duration to zero (the code will define the half duration as being 5 x dt, which is much less than the mesh period). For some purposes (e.g. wavefield visualisation), you need to set the source-time function parameters before you do the simulation. For 'ordinary' seismograms, it's fine to use a delta-function source and deal with the rest in post-processing through a convolution. 
+If you are used to using other codes, just make sure you check the order of the components in the moment tensor. These, and the coordinate system, are clearly identified in the input file documentation. 
 
-## 4. Multiple sources 
+You can also choose whether to use a Gaussian source time function, or a user-defined one that you want to read in using `StreamSTF` or `netCDF_STF`. 
 
-If you are going to have more than one source, it's important to be clear about what coordinate system you are using (if you want to know more about the rotations that AxiSEM3D Solver does, read the release paper). 
+If you want to use a delta function, set the half-duration to zero (the code will define the half duration as being 5 x dt, which is much less than the mesh period). For some purposes (e.g. wavefield visualisation), you need to set the source-time function parameters before you do the simulation. For 'ordinary' seismograms, it's fine to use a delta-function source and deal with the rest in post-processing through a convolution. This is probably more efficient for lots of purposes, as changing the source-time function will not mean re-doing the entire simulation. 
 
-You have two options: 
+## 4. Location and Multiple sources 
 
+
+You have two options for how to choose your coordinate system. Note that these are set in the `inparam.model` file, not `inparam.source` - but you need to be consistent across the two files. The coordinate system in the model file is determined by your choice of axis. 
+
+Your options are: 
 
 ```
 lat_lon_north_pole_mesh = source
@@ -40,7 +48,8 @@ The first case means that the FIRST source position is given in latitude-longitu
 
 The second case means that you give the geographic location of the symmetric axis. If you do this, you can give the source coordinates in either latitude-longitude or distance-azimuth (note that the depth parameter does not change either way). The sources are all then off-axis, unless you deliberately place them on the axis. 
 
-Clearly, the second case is advantageous if you have a situation where you don't have a series of sources all along a radial line. This might include distributed sources, such as finite fault approximations or adjoint simulations. 
+The second case is advantageous if you have a situation where you don't have a series of sources all along a radial line. This might include distributed sources, such as finite fault approximations or adjoint simulations. 
+
 
 
 
