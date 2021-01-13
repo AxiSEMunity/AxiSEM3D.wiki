@@ -83,9 +83,9 @@ Here's an example of a martian .bm file which is both attenuating and anisotropi
 
 If you want to include fluid regions, you just do this by setting the v_s values to be zero. You can have fluid layers at the surface if you are running simulations with, for example, an ocean. This example has only three rows (from 0 to 38km, i.e. all within the martian core), but you can have many thousands of rows, if you so wish. The mesher will interpolate seismic parameters between your given values, and design an appropriate mesh. 
 
-Note that in a .bm file, discontinuities are designated by a two consecutive lines with the same radius/depth value, but different entries in some or all of the other columns. This will place an element boundary at exactly the discontinuity location. You may, for certain purposes, wish to force an element boundary into a certain radius in the mesh. To do this, just repeat a line, but keep the radius/depth value the same. 
+Note that in a .bm file, discontinuities are designated by a two consecutive lines with the same radius/depth value, but different entries in some or all of the other columns. This will place an element boundary at exactly the discontinuity location. You may, for certain purposes, wish to force an element boundary into a certain radius in the mesh. To do this, just repeat a line with all entries the same. 
 
-There are other formats that you can save your .bm file in, but we'll stick to this one here because it's the easiest to understanding. Note, on some systems, you may get mesher errors if you do not indent all the rows containing numerical values by two leading tab spaces.  
+There are other formats that you can save your .bm file in, but we'll stick to this one here because it's the easiest to understand. Note, on some systems, you may get mesher errors if you do not indent all the rows containing numerical values by two leading tab spaces.  
 
 ## 5. Generating meshes
 
