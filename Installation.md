@@ -43,7 +43,6 @@ The easiest way to install Salvus Mesher Lite is using `pip` via the command lin
 ```bash
 pip install https://gitlab.com/Salvus/SalvusMeshLite/-/archive/master/SalvusMeshLite-master.zip
 ```
-The mesher can efficiently generate large-scale meshes on a laptop. No need to install it on an HPC cluster.
 
 Verify the installation by
 ```bash
