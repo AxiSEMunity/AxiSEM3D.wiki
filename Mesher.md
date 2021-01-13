@@ -104,7 +104,7 @@ When you open your mesh in paraview, you should see a list of variables stored o
 A few things that are worth checking: 
 
 * You have fluid regions where you expect to have them 
-* That the minimum resolved period is about what you want it to be, and the timestep is reasonable (this can be hard to judge. 
+* That the minimum resolved period is about what you want it to be, and the timestep is reasonable (this can be hard to judge). 
 * You can also check the size of the mesh by overlaying a solid of known size: go to 'Sources' in the uppermost option bar, and select 'disk' or 'box' where you can add an overlay to check sizing. 
 * Be aware of ridiculously large aspect rations or skewnesses in your elements. AxiSEM3D can handle things pretty well, but if your elements are very deformed, you may run into stability issues. Very deformed would be an aspect ratio >> 1, for example. 
 
