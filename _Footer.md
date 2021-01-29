@@ -14,3 +14,5 @@ Based on a mixed spectral-element and pseudo-spectral method, it is a fully conv
 ## 3. Code specifics - a quick overview
 
 ## 4. Computational aspects
+
+## 5. References to cite for usage, acknowledgements
