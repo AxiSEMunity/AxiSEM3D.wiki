@@ -13,7 +13,7 @@ As explained in the meshing section, AxiSEM3D uses a 2D mesh despite being a ful
 
 <a name="test"></a>
 ## 2. Low resolution testing
-One of the great advantages of the AxiSEM3D configuration is that the simulation can essentially be performed in 2D without changing the set-up at all. All that needs to be done for this is to set the following options in *inparam.nr.yaml*:
+One of the great advantages of the AxiSEM3D configuration is that the simulation can be performed in, what almost amounts to 2D, without changing the set-up at all. All that needs to be done for this is to set the following options in *inparam.nr.yaml*:
 * *type_Nr: CONSTANT*
 * *constant: 1*
 
