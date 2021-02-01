@@ -1,4 +1,4 @@
-Seismic wave propagation stands at the center of numerous endeavours in science and engineering, ranging from deep-earth tomography to seismic hazard assessment, nuclear monitoring, resource exploration, earthquake and tsunami generation, non-destructive testing and extraterrestrial geophysics. Solving the underlying equations accurately in realistic 3D media at resolutions where observed data exists is a formidable challenge that ranks amongst the most demanding supercomputing problems. 
+Seismic wave propagation stands at the center of numerous endeavours in science and engineering, ranging from deep-earth tomography to seismic hazard assessment, nuclear monitoring, resource exploration, dynamic earthquake rupture and tsunami generation, volcano monitoring, earthquake early warning, non-destructive testing and extraterrestrial geophysics. Solving the underlying equations accurately in realistic 3D media at resolutions where observed data exists is a formidable challenge, ranking amongst the most demanding supercomputing problems. 
 
 # **An AxiSEM3D primer (5-min read)**
 
