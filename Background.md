@@ -18,11 +18,17 @@ The code is written in modern C++, the mesher in Python, and relies on MPI paral
 
 ## 4. References to cite for usage, copyright, acknowledgements
 [1]	Leng, Nissen-Meyer, van Driel, 2016, Efficient global wave propagation adapted to 3-D structural complexity: a pseudo- spectral/spectral-element approach, Geophysical Journal International, 207, 1700-1721
+
 [2]	Leng, Nissen-Meyer, van Driel, Hosseini, Al-Attar, 2019. AxiSEM3D: broad-band seismic wavefields in 3-D global earth models with undulating discontinuities, Geophysical Journal International, 217, 2125–2146
+
 [3]	Leng, Korenaga, Nissen-Meyer, 2020. Three-dimensional scattering of elastic waves by small-scale heterogeneities in the Earth’s mantle, Geophysical Journal International, 223, 1, 502–525, https://doi.org/10.1093/gji/ggaa331
+
 [4]	Szenicer, Leng, Nissen-Meyer, 2020. A complexity-driven approach towards global waveform tomography, Geophysical Journal International, https://doi.org/10.1093/gji/ggaa349
+
 [5]	Haindl, Leng, Nissen-Meyer, 2021. A 3D Complexity-Adaptive Approach to Explore Sparsity in Visco-Elastic Wave Propagation, in review, Geophysics
+
 [6]	Tesoniero, Leng, Long, Nissen-Meyer. Full wave sensitivity of SK(K)S phases to arbitrary anisotropy in the upper and lower mantle, Geophysical Journal International, 222, 412–435, https://doi.org/10.1093/gji/ggaa171
+
 [7]	Fernando, Leng, Nissen-Meyer, 2020. Oceanic high-frequency global seismic wave propagation with realistic bathymetry, Geophysical Journal International, 222,  1178–1194, https://doi.org/10.1093/gji/ggaa248 
 
 
