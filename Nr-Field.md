@@ -48,6 +48,7 @@ To rigorously optimise the Nr field of a simulation, [wavefield learning](#learn
     * *Nr_at_control_depths: educated guess for the maximum possible Nr-value at the above depths (also given as vector)*
     * *bound_Nr_by_inplane: true*
 * Note: the analytical section is specifically written to allow for easy additional user input in case they observe other predictable variations
+* **Ballpark:** Hard to say as this depends on model smoothness, size, the source frequency and many other factors. But to give some numbers, below 500 is considered a rather small run and above 1500 is considered rather big.
 * **Always double check:** It comes at little extra cost to switch on wavefield learning when performing a simulation. This allows you to double check your initial guess for the Nr field and, if everything worked well, you may even use the resulting map to fully optimise your run in the future. Details on what to look our for when checking your initial Nr field are given [here](#check).
 * **Changing source frequency:** We have fared well with the assumption that doubling the source frequency also doubles the maximum Nr
 
