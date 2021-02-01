@@ -56,7 +56,7 @@ However, large volumetric models are a bottleneck in terms of working memory, si
 <a name="geo"></a>
 ## 3. Geometric Models
 
-
+    under construction
 
 #### A note on efficiency
 Two aspects go into optimising a geometric model for efficiency:
@@ -67,6 +67,8 @@ For most 3D geometric models there is hence an optimally efficient size for the 
 
 <a name="ol"></a>
 ## 4. Ocean Load
+
+    under construction
 
 <a name="abc"></a>
 ## 5. Absorbing Boundaries
