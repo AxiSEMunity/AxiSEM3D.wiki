@@ -7,10 +7,12 @@ It has extra fuctionality for a wavefield injection approach [3] to further boos
 ## 2. What kind of models can be used?
 
 * Rheology
-AxiSEM3D solves two primary systems: (Visco-)elastic and acoustic. Elastic media can be modeled with full anisotropy of 21 parameters [6], acoustic media can be ocean, fluid core or atmopshere [7]. 
+
+AxiSEM3D solves wave propagation in two primary physical systems: (Visco-)elastic and acoustic media. Elastic media can be modeled with full anisotropy of 21 parameters [6], acoustic media can be ocean, fluid core or atmosphere [7]. Multiscale 3D structures are honored by a mix of 1) meshing, 2) intra-element polynomial fit, 3) azimuthal pseudo-spectral expansion. The efficiency of AxiSEM3D increases with source frequency for any given 3D structure, as it exploits any smoothness in the structures and wavefields. Localised, strong heterogeneities can be efficiently captured by the hybrid, wavefield injection approach fully embedded within AxiSEM3D [3].
+
+* Interfaces
 
 
-* INTERFACES
 * DIMENSIONALITY
 * SCALES & MULTISCALES
 
@@ -40,6 +42,8 @@ Localised bases for azimuthal expansion; local time-stepping; GPU; improved load
 AxiSEM3D is published under the MIT license and open for any non-commercial usage. Copyright by Kuangdai Leng (EMAIL?!). 
 
 Main code author: Kuangdai Leng
+
 Contributors: Claudia Haindl, Tarje Nissen-Meyer, Alexandre Szenicer, Benjamin Fernando, Andrea Tesoniero 
+
 Code author for salvus mesher: Martin van Driel
 
