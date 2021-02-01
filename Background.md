@@ -1,4 +1,4 @@
-**# A 3 min AxiSEM3D primer**
+# **An AxiSEM3D primer (3-min read)**
 
 AxiSEM3D is a versatile solver for wave propagation in elastic, viscoelastic, acoustic, fully anisotropic media in whole planets, spherical sections, or local-scale Cartesian domains. Its core characteristic feature is a flexible and automated adaptivity to the complexity of underlying structures and wavefields, such that it runs up to 5 orders of magnitude faster in 1D or axisymmetric structures, and up to 3 orders of magnitude faster in smooth 3D structures compared to fully discretised 3D models with conventional 3D methods such as SEM. We call this Azimuthal Complexity Adaptive (ACA), such that AxiSEM3D is an ACA-SEM. The code relies on a cylindrical coordinate system for singular point sources (single forces and moment tensors) inside elastic and fluid media (including the atmosphere), but can also be used for multiple sources simultaneously. It has an extensive array of output options, including singular seismograms, surfaces, wavefields in 2D and 3D, for a range of quantities such as displacement, acceleration, curl, stress tensor, deformation. 
 
