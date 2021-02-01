@@ -1,19 +1,21 @@
-## 1. Introduction
-
-AxiSEM3D is a versatile solver for wave propagation in elastic, viscoelastic, acoustic, fully anisotropic media in whole planets, spherical sections, or local-scale Cartesian domains. Its core characteristic feature is a flexible and automated adaptivity to the complexity of underlying structures and wavefields, such that it runs up to 5 orders of magnitude faster in 1D or axisymmetric structures, and up to 3 orders of magnitude faster in smooth 3D structures compared to fully discretised 3D models with conventional 3D methods such as SEM. The code relies on a cylindrical coordinate system for singular point sources (single forces and moment tensors) inside elastic and fluid media (including the atmosphere), but can also be used for multiple sources simultaneously. It has an extensive array of output options, including singular seismograms, surfaces, wavefields in 2D and 3D, for a range of quantities such as displacement, acceleration, curl, stress tensor, deformation. 
+AxiSEM3D is a versatile solver for wave propagation in elastic, viscoelastic, acoustic, fully anisotropic media in whole planets, spherical sections, or local-scale Cartesian domains. Its core characteristic feature is a flexible and automated adaptivity to the complexity of underlying structures and wavefields, such that it runs up to 5 orders of magnitude faster in 1D or axisymmetric structures, and up to 3 orders of magnitude faster in smooth 3D structures compared to fully discretised 3D models with conventional 3D methods such as SEM. We call this Azimuthal Complexity Adaptive (ACA), such that AxiSEM3D is an ACA-SEM. The code relies on a cylindrical coordinate system for singular point sources (single forces and moment tensors) inside elastic and fluid media (including the atmosphere), but can also be used for multiple sources simultaneously. It has an extensive array of output options, including singular seismograms, surfaces, wavefields in 2D and 3D, for a range of quantities such as displacement, acceleration, curl, stress tensor, deformation. 
 
 It has extra fuctionality for a wavefield injection approach [3] to further boost computational efficiency, as well as a framework for computing discrete and continuous adjoint wavefields which underpin the sensitivity kernels (Frechet derivatives) for full-waveform inversion [4]. 
  
-## 2. What kind of models can be used?
+## 2. What kind of models and structures can be used?
 
 * Rheology
 
-AxiSEM3D solves wave propagation in two primary physical systems: (Visco-)elastic and acoustic media. Elastic media can be modeled with full anisotropy of 21 parameters [6], acoustic media can be ocean, fluid core or atmosphere [7]. Multiscale 3D structures are honored by a mix of 1) meshing, 2) intra-element polynomial fit, 3) azimuthal pseudo-spectral expansion. The efficiency of AxiSEM3D increases with source frequency for any given 3D structure, as it exploits any smoothness in the structures and wavefields. Localised, strong heterogeneities can be efficiently captured by the hybrid, wavefield injection approach fully embedded within AxiSEM3D [3].
+AxiSEM3D solves wave propagation in two primary physical systems: (Visco-)elastic and acoustic media. Elastic media can be modeled with full anisotropy of 21 parameters [6], acoustic media can be ocean, fluid core or atmosphere [7]. Multiscale 3D structures are honored by a mix of 1) meshing, 2) intra-element polynomial fit, 3) azimuthal pseudo-spectral expansion. The efficiency of AxiSEM3D increases with source frequency for any given 3D structure, as it exploits any smoothness in the structures and wavefields. Localised, strong heterogeneities can be efficiently captured by the hybrid, wavefield injection approach fully embedded within AxiSEM3D [3]. Instead of a discretised ocean, the ocean-load appproximation can be used for longer periods [7]. Given the complexity-adaptive speedup, it runs at the speed of the axisymmetric method AxiSEM (axisem.info) for 1D or axisymmetric models, and gradually slower towards more and more complex 3D models, but even for very complex structures (SEG/EAGE salt model, ocean bathymetry) still almost an order of magnitude faster than state-of-the-art 3D SEM solvers. 
 
 * Interfaces
 
+Undulating interfaces of strong medium contrasts are modeled by a particle-relabeling transformation [2]. This leaves the 2D mesh untouched, but transformes the undulation to a strongly anisotropic stiffness tensor. As such, any undulation can be modeled, but two points need to be met with care: 1) for small-scale, strong undulations, the effective stifness tensor requires dense discretisation and a small time-step, resulting in longer simulation times. 2) As a result of the azimuthal pseudo-spectral expansion, interfaces between solid and fluid (ocean-floor, offshore seismic, core-mantle boundary, Earth's surface) must be laterally contiguous around the azimuth. This prevents, for instance, simulations with a local 3D ocean surrounded by continents. Work is in progress to provide an alternative to this limitation. For workarounds in various settings, consult [2], [5], [7].
 
-* DIMENSIONALITY
+* Dimensionality, domains
+
+The code always solves the 3D equations of motion, but for a variety of scales in background media and overall domain size.
+
 * SCALES & MULTISCALES
 
 ## 3. Method, code and computational aspects
