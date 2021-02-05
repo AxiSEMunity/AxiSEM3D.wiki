@@ -97,13 +97,21 @@ Some things should not be altered:
 * --spherical.ellipticity : AxiSEM3D can handle ellipticity, but it is not set here, rather in the inparam.model file. 
 * --generate_plots : this is a very slow, inefficient and unhelpful way to use meshes. Use paraview instead. 
 
-<img src="https://github.com/kuangdai/AxiSEM-3D/wiki/images/mesh_cartesian.png" width=600>
-<img src="https://github.com/kuangdai/AxiSEM-3D/wiki/images/mesh_cartesian.png" width=600>
+**Here's an image of a spherical mesh, visualised using Paraview: **
+
+<img src="https://github.com/kuangdai/AxiSEM-3D/wiki/images/mesh_spherical.jpg" width=600>
+
+
 ## 6. Checking and debugging meshes
 
 It's generally worth checking a mesh before using it, especially if it's going into an HPC queue where you can't run in interactive mode to check that it's been read in properly. As mentioned before, [Paraview](https://www.paraview.org) is the best tool to use. 
 
 When you open your mesh in paraview, you should see a list of variables stored on the mesh. Some are global (e.g. radius), whilst others are local (e.g. timestep, dt). Select the ones you want to view, and click 'apply'. Then, in the drop-down menu in the overhead toolbar, select the variable you want to see (the default is likely to be something like 'vtkBlockColors'). Then, change representation from 'surface' to 'wireframe' or 'surface with edges'. You should then be able to see your mesh. 
+
+
+** Here's a cartesian mesh, visualised using Paraview and showing the software interface. 
+<img src="https://github.com/kuangdai/AxiSEM-3D/wiki/images/mesh_cartesian.png" width=600>
+
 
 A few things that are worth checking: 
 
