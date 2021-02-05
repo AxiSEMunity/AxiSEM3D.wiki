@@ -82,6 +82,8 @@ Will give you all the options that your mesh can take. Most of these are not rel
 
 For spherical meshes, you might also sometimes want to change: 
 
+
+
 * --chunk2D.max_colatitude : if you only want to simulate a chunk of the planet, say 45 degrees, just reduce this from its default of 180. Note that this angle is the angle of the flat mesh that's included: a 45 degree mesh, when used in a simulation, will span 90 degrees of the surface (because the 2D mesh is effectively rotated about the source, which is at the north pole). 
 
 For cartesian meshes, you'll also need to set: 
@@ -95,6 +97,8 @@ Some things should not be altered:
 * --spherical.ellipticity : AxiSEM3D can handle ellipticity, but it is not set here, rather in the inparam.model file. 
 * --generate_plots : this is a very slow, inefficient and unhelpful way to use meshes. Use paraview instead. 
 
+<img src="https://github.com/kuangdai/AxiSEM-3D/wiki/images/mesh_cartesian.png" width=600>
+<img src="https://github.com/kuangdai/AxiSEM-3D/wiki/images/mesh_cartesian.png" width=600>
 ## 6. Checking and debugging meshes
 
 It's generally worth checking a mesh before using it, especially if it's going into an HPC queue where you can't run in interactive mode to check that it's been read in properly. As mentioned before, [Paraview](https://www.paraview.org) is the best tool to use. 
