@@ -13,9 +13,9 @@
 # Overview
 
 The installation of AxiSEM3D includes three parts: 
-* the mesher
-* the solver
-* a few tools for pre- and post-processing
+* The mesher
+* The solver
+* A few tools for pre- and post-processing
 
 
 **System requirements**:
