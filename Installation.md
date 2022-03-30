@@ -115,7 +115,7 @@ First, we create a *build/* directory. Because *build/* must be emptied every ti
 mkdir -p build && cd $_
 ```
 
-Next, run `cmake`. For example, when the dependencies are installed by `conda`:
+Next, run `cmake`. For example, when the dependencies are installed by `conda` (on an HPC, just load the dependencies and provide the correct path):
 ```bash
 # find conda path via the executable
 export conda_path=$(dirname $(dirname $(which conda)))/envs/axisem3d
