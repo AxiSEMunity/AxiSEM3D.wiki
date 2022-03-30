@@ -7,9 +7,7 @@
 - [The solver](#the-solver)
   * [1. Installing dependencies](#1-installing-dependencies)
   * [2. Building AxiSEM3D](#2-building-axisem3d)
-  * [3. Complete examples](#3-complete-examples)
 - [Tools for pre- and post-processing](#tools-for-pre--and-post-processing)
-- [Input Files: sources]
 
 
 # Overview
@@ -44,8 +42,7 @@ This will display all the arguments you can pass to the mesher.
 
 # The solver
 
-The AxiSEM3D solver is built on top of several popular numerical libraries. In [Section 1](#1-installing-dependencies) and [Section 2](#2-https://github.com/kuangdai/AxiSEM-3D/wiki/_newbuilding-axisem3d), we will guide you to install these libraries and build AxiSEM3D using `cmake`. In [Section 3](#3-complete-examples), three complete examples will be provided. If you are familiar with `cmake` and `module` (the package-management system on most HPC clusters), you can directly move to [Section 3](#3-complete-examples) and adapt the installation scripts referring to [Table 1](#table-1-axisem3d-dependencies) and [Table 2](#table-2-cmake-arguments-for-axisem3d).
-
+The AxiSEM3D solver is built on top of several popular numerical libraries. We will guide you to install these libraries and build AxiSEM3D using `cmake`. 
 
 ## 1. Installing dependencies
 
@@ -55,51 +52,23 @@ AxiSEM3D uses the following numerical libraries:
 
 Name|Role|Minimum version|Note
 --- | --- | ---|---
-[Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) | linear algebra | 3.3.9 | The latest stable release 3.3.7 (up to July 2020) is insufficient.
+[Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) | linear algebra | 3.3.9 | Current stable release is 3.4 (March 2022).
 [Boost](https://www.boost.org/) | C++ helpers | 1.73.0 | AxiSEM3D only uses some of its header-only modules.
 [FFTW](http://www.fftw.org/) | fast Fourier transform | 3.3.8 | Both single- and double-precision builds are required.
 [Metis](http://glaros.dtc.umn.edu/gkhome/metis/metis/overview) | mesh partitioning | 5.1.0 | Both 32- and 64-bit builds are acceptable.
 [NetCDF](https://www.unidata.ucar.edu/software/netcdf/docs/index.html) | efficient multi-dimensional I/O | 4.4.1 | A parallel build is supported but not mandatory.
 
+### 1.1. Local workstation
 
-
-### 1.1. Eigen and Boost
-
-Eigen and Boost are header-only libraries, so all we need to do is to download the source code. The following lines will download *eigen-master/* and *boost_1_73_0/* under *$HOME/AxiSEM3D_2020/dependencies/*:
+We recommend creating a new `conda` environment:
 
 ```bash
-# create and cd into a top-level working directory
-export AxiSEM3D_WORK_DIR=$HOME/AxiSEM3D_2020
-mkdir -p $AxiSEM3D_WORK_DIR && cd $_
-
-# create a dependency directory
-mkdir -p dependencies
-# download Eigen if not exists
-[ ! -d ./dependencies/eigen-master ] && \
-wget -c https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.bz2 -O - | tar -jx -C ./dependencies
-# download Boost if not exists
-[ ! -d ./dependencies/boost_1_73_0 ] && \
-wget -c https://boostorg.jfrog.io/artifactory/main/release/1.73.0/source/boost_1_73_0.tar.bz2 -O - | tar -jx -C ./dependencies
+conda create -n axisem3d python=3.8 eigen boost fftw metis netcdf4
+conda activate axisem3d
 ```
 
-**NOTE**: 
-* AxiSEM3D requires Eigen 3.3.9 or above, but the latest stable release is 3.3.8 (up to Dec 1, 2020). Therefore, the above steps are essential even you have installed Eigen before. 
-* **Due to the constant development of Eigen 3.3.9, its master branch on GitLab may cause installation issues off and on. If you encounter an error during compiling, please replace the repo address (https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.bz2) with my own stable version (https://github.com/kuangdai/AxiSEM-3D/files/5476700/eigen-master.zip).**
-
-
-### 1.2. FFTW, Metis and NetCDF
-On a local laptop or workstation, FFTW, Metis and NetCDF can be easily installed using `conda`:
-
-```bash
-# install FFTW
-conda install -c conda-forge fftw
-# install Metis
-conda install -c anaconda metis
-# install NetCDF
-conda install -c anaconda netcdf4
-```
-
-On an HPC cluster, it is very likely that these popular packages have been installed. Packages are usually managed by `module`. To browse available packages and versions:
+### 1.2. HPC cluster
+It is very likely that these popular packages have been installed. Packages are usually managed by `module`. To browse available packages and versions:
 ```bash
 # show available packages
 module avail
@@ -117,8 +86,7 @@ module load fftw/3.3.8
 
 If a required package is missing (hard to believe), you may 
 1. turn to admin for help;
-2. install it by `conda` (many clusters allow users to install their own [Anaconda](https://docs.anaconda.com/anaconda/install/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html));
-3. install it from scratch (see instructions for [FFTW](http://www.fftw.org/fftw3_doc/Installation-on-Unix.html), [Metis](http://glaros.dtc.umn.edu/gkhome/metis/metis/download) and [NetCDF](https://www.unidata.ucar.edu/software/netcdf/docs/getting_and_building_netcdf.html)).
+2. install it by `conda` (many clusters allow users to install their own [Anaconda](https://docs.anaconda.com/anaconda/install/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html)) as above.
 
 **NOTE**: The modules loaded at the building stage are usually required at the running stage as well.
 
@@ -129,7 +97,8 @@ If a required package is missing (hard to believe), you may
 
 ### 2.1. Download the code
 ```bash
-# still under the top-level working directory
+# create a top-level working directory
+mkdir -p axisem3d_root && cd $_
 # download AxiSEM3D if not exists
 [ ! -d ./AxiSEM3D ] && \
 git clone https://github.com/kuangdai/AxiSEM-3D.git AxiSEM3D
@@ -146,16 +115,18 @@ First, we create a *build/* directory. Because *build/* must be emptied every ti
 mkdir -p build && cd $_
 ```
 
-Next, run `cmake`, for example, when FFTW, Metis and NetCDF are installed by `conda`:
+Next, run `cmake`. For example, when the dependencies are installed by `conda`:
 ```bash
 # find conda path via the executable
-export conda_path=$(dirname $(dirname $(which conda)))
+export conda_path=$(dirname $(dirname $(which conda)))/envs/axisem3d
 
 # cmake
 rm -rf ./* && cmake -Dcxx=mpicxx \
--Deigen=$AxiSEM3D_WORK_DIR/dependencies/eigen-master \
--Dboost=$AxiSEM3D_WORK_DIR/dependencies/boost_1_73_0 \
--Dfftw=$conda_path -Dmetis=$conda_path -Dnetcdf=$conda_path \
+-Deigen=$conda_path \
+-Dboost=$conda_path \
+-Dfftw=$conda_path \
+-Dmetis=$conda_path \
+-Dnetcdf=$conda_path \
 ../AxiSEM3D/SOLVER/
 ```
 
@@ -189,197 +160,6 @@ mpirun -np 4 ./axisem3d
 If you see an error message saying *missing input directory*, it means that AxiSEM3D has been successfully built. On a cluster, you may need to acquire resource before executing `mpirun`.
 
 
-## 3. Complete examples
-Here we provide three examples, the first for a laptop or workstation with `conda` and the other two for HPC clusters. These examples encompass the complete installation process:
-1. downloading dependencies and AxiSEM3D
-2. environment setup
-3. building AxiSEM3D
-
-On a cluster, the major complexity comes from environment setup, such as 
-* defining environment variables
-* loading a compiler suite and its compatible modules
-* using the correct compiler flags and link options
-
-Detailed instructions can usually be found in the user manual of the cluster.
-
-### 3.1. Download Eigen, Boost and AxiSEM3D
-
-This is the first step shared by all the examples:
-```bash
-#!/bin/bash
-# download_Eigen_Boost_AxiSEM3D.sh
-
-# create and cd into a top-level working directory
-export AxiSEM3D_WORK_DIR=$HOME/AxiSEM3D_2020
-mkdir -p $AxiSEM3D_WORK_DIR && cd $_
-
-# create a dependency directory
-mkdir -p dependencies
-# download Eigen if not exists
-[ ! -d ./dependencies/eigen-master ] && \
-wget -c https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.bz2 -O - | tar -jx -C ./dependencies
-# download Boost if not exists
-[ ! -d ./dependencies/boost_1_73_0 ] && \
-wget -c https://dl.bintray.com/boostorg/release/1.73.0/source/boost_1_73_0.tar.bz2 -O - | tar -jx -C ./dependencies
-
-# download AxiSEM3D if not exists
-[ ! -d ./AxiSEM3D ] && \
-git clone https://github.com/kuangdai/AxiSEM-3D.git AxiSEM3D
-# synchronize to github
-git -C AxiSEM3D pull
-``` 
-
-**NOTE**: **Due to the constant development of Eigen 3.3.9, its master branch on GitLab may cause installation issues off and on. If you encounter an error during compiling, please replace the repo address (https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.bz2) with my own stable version (https://github.com/kuangdai/AxiSEM-3D/files/5476700/eigen-master.zip).**
-
-### 3.2. A laptop or workstation with `conda` (using GCC):
-* Install FFTW, Metis and NetCDF
-```bash
-#!/bin/bash
-# install_FFTW_Metis_NetCDF_conda.sh
-
-# -y stops conda to ask for confirmation
-conda install -c conda-forge -y fftw
-conda install -c anaconda -y metis
-conda install -c anaconda -y netcdf4
-```
-
-* Build AxiSEM3D
-```bash
-#!/bin/bash
-# build_AxiSEM3D_conda.sh
-
-# go to the top-level working directory
-export AxiSEM3D_WORK_DIR=$HOME/AxiSEM3D_2020
-cd $AxiSEM3D_WORK_DIR
-
-# create and cd into build
-mkdir -p build && cd $_
-
-# find conda path via the executable
-export conda_path=$(dirname $(dirname $(which conda)))
-
-# cmake
-rm -rf ./* && cmake -Dcxx=mpicxx \
--Deigen=$AxiSEM3D_WORK_DIR/dependencies/eigen-master \
--Dboost=$AxiSEM3D_WORK_DIR/dependencies/boost_1_73_0 \
--Dfftw=$conda_path -Dmetis=$conda_path -Dnetcdf=$conda_path \
-../AxiSEM3D/SOLVER/
-
-# make
-make -j8
-```
-
-### 3.3. The UK National Supercomputing Service [ARCHER](https://www.archer.ac.uk/) (using GCC):
-
-* Environment setup
-
-```bash
-#!/bin/bash
-# setenv_AxiSEM3D_ARCHER.sh
-
-# environment modules and variables
-module switch PrgEnv-cray PrgEnv-gnu
-module switch gcc gcc/7.3.0
-module load cmake/3.16.0
-export CRAYPE_LINK_TYPE=dynamic
-
-# modules required by AxiSEM3D
-module load fftw
-module load metis
-module load cray-netcdf/4.6.1.3
-# On ARCHER, HDF5 is handled by compiler wrappers;
-# users only need to load the right version
-module load cray-hdf5/1.10.2.0
-```
-
-**NOTE**: Up to August 2020, the newest FFTW on ARCHER is 3.3.4.11. This version has a SIMD alignment issue (causing segfault) when double precision is used. Install FFTW 3.3.8 (e.g., with `conda install fftw`) if you want to build AxiSEM3D in double precision. In this example, we use the built-in FFTW and single precision.
-
-
-
-* Build AxiSEM3D
-
-```bash
-#!/bin/bash
-# build_AxiSEM3D_ARCHER.sh
-
-# go to the top-level working directory
-export AxiSEM3D_WORK_DIR=$HOME/AxiSEM3D_2020
-cd $AxiSEM3D_WORK_DIR
-
-# create and cd into build
-mkdir -p build && cd $_
-
-# cmake
-# 1) FFTW, Metis and NetCDF paths are found by 'module show'
-# 2) -fPIC is required by the system
-rm -rf ./* && cmake -Dcxx=CC \
--Dflags="-O3 -DNDEBUG -fPIC" \
--Deigen=$AxiSEM3D_WORK_DIR/dependencies/eigen-master \
--Dboost=$AxiSEM3D_WORK_DIR/dependencies/boost_1_73_0 \
--Dfftw=/opt/cray/fftw/3.3.4.11/ivybridge \
--Dmetis=/work/y07/y07/cse/metis/5.1.0_build2 \
--Dnetcdf=/opt/cray/netcdf/4.6.1.3/GNU/7.1 \
-../AxiSEM3D/SOLVER/
-
-# make
-make -j8
-```
-
-
-
-### 3.4. Cambridge Service for Data Driven Discovery [CSD3](https://docs.hpc.cam.ac.uk/hpc/) (using Intel C++):
-* Environment setup
-
-```bash
-#!/bin/bash
-# setenv_AxiSEM3D_CSD3.sh
-
-# environment modules
-module load intel/bundles/complib/2019.3
-module load gcc-7.2.0-gcc-4.8.5-pqn7o2k
-module load cmake-3.12.0-intel-17.0.4-donirfx
-
-# modules required by AxiSEM3D
-module load fftw-3.3.6-pl2-intel-17.0.4-qssvkuw
-module load metis-5.1.0-intel-17.0.4-r6z4bz6
-module load netcdf-4.4.1.1-intel-17.0.4-zysrbqw
-```
-**NOTE**: This script must also be called by the job-submission script (the one sent by `squeue`).
-
-* Build AxiSEM3D
-
-```bash
-#!/bin/bash
-# build_AxiSEM3D_CSD3.sh
-
-# go to the top-level working directory
-export AxiSEM3D_WORK_DIR=$HOME/AxiSEM3D_2020
-cd $AxiSEM3D_WORK_DIR
-
-# create and cd into build
-mkdir -p build && cd $_
-
-# cmake
-# 1) FFTW, Metis and NetCDF paths are found by 'module show'
-# 2) -xMIC-AVX512 is required on KNL partition; 
-#    use -xCORE-AVX512 for skylake and -xCORE-AVX2 for pascal
-# 3) -DEIGEN_USE_MKL_ALL asks Eigen to use Intel MKL, and the
-#    link options required by MKL are sent by -Dlinks;
-#    remove -DEIGEN_USE_MKL_ALL and -Dlinks to disable MKL
-rm -rf ./* && cmake -Dcxx=mpicxx \
--Dflags="-O3 -DNDEBUG -xMIC-AVX512 -DEIGEN_USE_MKL_ALL" \
--Dlinks="-L${MKLROOT}/lib/intel64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl" \
--Deigen=$AxiSEM3D_WORK_DIR/dependencies/eigen-master \
--Dboost=$AxiSEM3D_WORK_DIR/dependencies/boost_1_73_0 \
--Dfftw=/usr/local/software/spack/spack-0.11.2/opt/spack/linux-rhel7-x86_64/intel-17.0.4/fftw-3.3.6-pl2-qssvkuwklbyukyc5bx33wjosyzxreqwc \
--Dmetis=/usr/local/software/spack/spack-0.11.2/opt/spack/linux-rhel7-x86_64/intel-17.0.4/metis-5.1.0-r6z4bz6frgdd7flrrmoyxccliij5fwm7 \
--Dnetcdf=/usr/local/software/spack/spack-0.11.2/opt/spack/linux-rhel7-x86_64/intel-17.0.4/netcdf-4.4.1.1-zysrbqwgar43zq7pisurzuhnk6iix3bf \
-../AxiSEM3D/SOLVER/
-
-# make
-make -j8
-```
-
 
 # Tools for pre- and post-processing
 
@@ -397,26 +177,6 @@ Name|Role|Installation
 [pyvtk](http://cens.ioc.ee/projects/pyvtk/) | wavefield animation | conda install -c conda-forge pyvtk
 [ffmpeg](https://ffmpeg.org/) | wavefield animation | conda install -c conda-forge ffmpeg
 [Paraview](https://www.paraview.org/) | model visualization and wavefield animation | [https://www.paraview.org/download/](https://www.paraview.org/download/)
-
-# Input files: sources 
-
-Sources! Perhaps the most important bit of the code. The relevant input files for this section are `input/inparam.source.yaml'. 
-
-Full details on how the source-time functions work in AxiSEM3D are given in the release papers, but just bear in mind that these are very subtly different from those you might have used in other codes (e.g. SPECFEM). 
-
-Let's look through each of the sections in the yaml file. 
-
-## 1. Time Axis
-
-This sets the length of your simulation, the timestep (if you want to set it manually), the Courant number, and the integrator type. The descriptions in the file are pretty comprehensive, a casual user will only need to change the record length. Note that the simulation will be slightly longer than record_length, due to the 'ramp-up' of the source time function at the start. You can shift or crop the end result if this is a problem, or use a delta function source (described below) which will minimise the amount of extra added time. 
-
-## 2. Sources 
-
-Here, you can set the number of sources you want to use. Using no source is only recommended for efficiency/scaling tests, as without a source, nothing happens, and your wiggly lines become flat. The input files are relatively self-explanatory, and most users will be concerned only with the choice of source location and source-time function shape/duration.
-
-Your source can be either a zeroth, first, or second rank tensor: corresponding to an isotropic pressure source, a point force vector, or a full moment tensor. Bear in mind that the moment tensor follows the `CMTSOLUTION` convention, which uses the non-SI unit of dyne-centimetres. 
-
-You can also choose whether to use a Gaussian source time function, or a user-defined one that you want to read in using `StreamSTF` or `netCDF_STF`. If you want to use a delta function, set the half-duration to zero (the code will define the half duration as being 5 x dt, which is much less than the mesh period). For some purposes (e.g. wavefield visualisation), you need to set the source-time function parameters before you do the simulation. For 'ordinary' seismograms, it's fine to use a delta-function source and deal with the rest in post-processing through a convolution. 
 
 
 
